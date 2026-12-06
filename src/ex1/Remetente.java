@@ -23,16 +23,19 @@ public class Remetente extends Agent {
 
                 // TODO 1: adicione dois destinatários: "receptor1" e "receptor2"
                 //         (dica: new AID(nome, AID.ISLOCALNAME) e msg.addReceiver(...))
-
+                msg.addReceiver(new AID("receptor1", AID.ISLOCALNAME));
+                msg.addReceiver(new AID("receptor2", AID.ISLOCALNAME));
                 // TODO 2: coloque no conteúdo o texto "A monitoria de EDA2 de amanhã será às 14h."
-
+                msg.setContent( "A monitoria de EDA2 de amanhã será às 14h.");
                 // TODO 3: defina a linguagem ("Português") e a ontologia ("monitoria")
-
+                msg.setLanguage("Português");
+                msg.setOntology( "monitoria");
                 // TODO 4: defina o conversation-id ("aviso-monitoria") e o reply-with ("aviso-1")
-
+                msg.setConversationId("aviso-monitoria");
+                msg.setReplyWith("aviso-1");
                 // TODO 5: defina o prazo de resposta (reply-by) para daqui a 1 hora
                 //         (dica: msg.setReplyByDate(new Date(System.currentTimeMillis() + 60 * 60 * 1000)))
-
+                msg.setReplyByDate(new Date(System.currentTimeMillis() + 60 * 60 * 1000));
                 myAgent.send(msg);
                 System.out.println("[Remetente] Aviso enviado.");
             }

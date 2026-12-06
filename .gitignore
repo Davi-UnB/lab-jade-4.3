@@ -1,0 +1,15 @@
+# Compilação Java
+bin/
+*.class
+
+# Dependências externas (JADE)
+lib/
+
+# Arquivos gerados em tempo de execução pelo JADE
+APDescription.txt
+MTPs-*.txt
+
+# IDEs e sistema operacional
+.idea/
+*.iml
+.DS_Store
