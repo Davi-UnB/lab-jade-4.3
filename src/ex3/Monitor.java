@@ -3,7 +3,7 @@ package ex3;
 import jade.core.Agent;
 import jade.core.behaviours.CyclicBehaviour;
 import jade.lang.acl.ACLMessage;
-import jade.lang.acl.MessageTemplate;   // você vai precisar dele
+import jade.lang.acl.MessageTemplate;
 
 /**
  * Exercício 3 (seção 4.3.4): dois servidores no mesmo agente.
@@ -21,7 +21,7 @@ public class Monitor extends Agent {
 
     /** Responde dúvidas (REQUEST). */
     private class ServidorDuvidas extends CyclicBehaviour {
-        // TODO: crie aqui um MessageTemplate que aceite só mensagens REQUEST
+        private MessageTemplate rq = MessageTemplate.MatchPerformative(ACLMessage.REQUEST);
 
         ServidorDuvidas() {
             super(Monitor.this);
@@ -29,7 +29,7 @@ public class Monitor extends Agent {
 
         @Override
         public void action() {
-            ACLMessage msg = myAgent.receive();   // TODO: use o template aqui
+            ACLMessage msg = myAgent.receive(rq);  
             if (msg == null) {
                 block();
                 return;
@@ -50,7 +50,7 @@ public class Monitor extends Agent {
 
     /** Registra avisos (INFORM). Não responde. */
     private class ServidorAvisos extends CyclicBehaviour {
-        // TODO: crie aqui um MessageTemplate que aceite só mensagens INFORM
+        MessageTemplate in = MessageTemplate.MatchPerformative(ACLMessage.INFORM);
 
         ServidorAvisos() {
             super(Monitor.this);
@@ -58,7 +58,7 @@ public class Monitor extends Agent {
 
         @Override
         public void action() {
-            ACLMessage msg = myAgent.receive();   // TODO: use o template aqui
+            ACLMessage msg = myAgent.receive(in);
             if (msg == null) {
                 block();
                 return;

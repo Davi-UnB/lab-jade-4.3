@@ -47,7 +47,6 @@ public class Servidor extends Agent {
                 eco.setContent("eco: " + msg.getContent());
                 myAgent.send(eco);
             } else {
-                // TODO: o que o behaviour deve fazer quando não há mensagem?
                 block();
             }
         }
